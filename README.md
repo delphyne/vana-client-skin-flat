@@ -1,5 +1,9 @@
 # Flat Skin for vana-client
 
+> **Needs the fork: this mod does not work with upstream vana-client.** It uses skin calls that [lenonk/vana-client](https://github.com/lenonk/vana-client)
+> does not have yet. They are in the fork [delphyne/vana-client](https://github.com/delphyne/vana-client), on its `integration` branch. On an upstream client the mod
+> loads, writes one warning to the client's log and changes nothing. See "What it needs".
+
 A look for [vana-client](https://github.com/lenonk/vana-client)'s modern interface. The windows and HUD panels
 become flat navy plates with a thin bronze line and gently rounded corners, the bars become pills, buttons and text
 fields lose their ornament, and the chat window's tabs become labels with a rule under the open one.
