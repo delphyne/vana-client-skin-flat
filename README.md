@@ -1,26 +1,20 @@
-# Flat Skin for vana-client
+# Flat, a theme for vana-client
 
-> **Needs the fork: this mod does not work with upstream vana-client.** It uses skin calls that [lenonk/vana-client](https://github.com/lenonk/vana-client)
-> does not have yet. They are in the fork [delphyne/vana-client](https://github.com/delphyne/vana-client), on its `integration` branch. On an upstream client the mod
-> loads, writes one warning to the client's log and changes nothing. See "What it needs".
-
-A look for [vana-client](https://github.com/lenonk/vana-client)'s modern interface. The windows and HUD panels
+A theme for [vana-client](https://github.com/lenonk/vana-client)'s modern interface. The windows and HUD panels
 become flat navy plates with a thin bronze line and gently rounded corners, the bars become pills, buttons and text
-fields lose their ornament, and the chat window's tabs become labels with a rule under the open one.
+fields lose their ornament, and the tabs become labels with a rule under the open one.
 
-It is a look and nothing else: borders, fills, colours and the bars' and controls' art. It changes no text size, no
-row height and no layout, reads nothing from the game and sends nothing. Unloading it gives the client's own look
-back.
+It is a look and nothing else: colours, the frame, row and tab styles, and the bars' and controls' art. It changes
+no text size, no row height and no layout, reads nothing from the game and sends nothing.
 
-It was drawn for a phone (the design board "vana-client phone UI (iPhone Duo)") and split out of the Mobile Skin
-on 2026-12-10. For a phone, switch on the Mobile Skin as well: that one sets the sizes, the touch spacing and where
-the panels stand, and any look goes with it (this one, the Vana'diel Skin, or the client's own).
+It was drawn for a phone (the design board "vana-client phone UI (iPhone Duo)"). For a phone, switch on the Mobile
+Skin mod as well: it sets the sizes, the touch spacing and where the panels stand, over whichever theme is picked.
 
 ## What it needs
 
-Skin calls that upstream vana-client does not have yet: `ui.skin.style`, `ui.skin.metric` and the `slice` field of
-`ui.skin.sprite`. They are on branches of the fork `delphyne/vana-client` and in its `integration` and `ios`
-branches. On a client without them the mod changes nothing and writes one warning to the client's log.
+A vana-client with themes (Settings > Interface > Theme; upstream since 2026-12-15). Its underlined tabs
+(`[style] tabs`) are on the fork's `theme-tabs` branch; a client without them says so once in the chat log and
+draws its own tabs.
 
 ## Installing
 
@@ -28,28 +22,28 @@ branches. On a client without them the mod changes nothing and writes one warnin
 make install
 ```
 
-links this folder into the client's mods folder as `skin-flat`. Then, in the client: Config > Settings > Mods,
-switch on Flat Skin and allow its one permission (`ui.native`, which is what lets a mod change the interface's
-look). `make uninstall` removes the link.
-
-## Settings
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| Plate Opacity | 88% | How solid the plates are. The client's own Panel Opacity still applies over it. |
+links this folder into the client's themes folder as `Flat` (`~/Library/Application Support/vana-client/themes`
+on macOS, `~/.local/share/vana-client/themes` on Linux). Then, in the client: Settings > Interface > Theme, pick
+Flat. `make uninstall` removes the link. An edit to `theme.toml` or a PNG shows within a second.
 
 ## Changing the look
 
-- The colours and the list of replaced sprites are in `lib/look.lua`.
+- The colours, styles and the replaced sprites are in `theme.toml` ([the theme format](https://github.com/lenonk/vana-client/blob/master/docs/modern-ui-themes.md)).
 - The sprites in `art/` are drawn by `tools/make_art.py` (the standard library only); change a colour there and run
-  `make art`. The PNGs are committed, so the mod has no build step.
-- `make shot` draws the interface in this look without the game, into `build/shots/`. It needs a vana-client built
-  from a branch with `modern-shot --skin` (`make shot VANA_CLIENT=/path/to/vana-client`).
+  `make art`. The PNGs are committed, so the theme has no build step. Each is drawn at twice the pack sprite's
+  logical size, and keeps the pack's nine-slice insets.
+- `make check` reads `theme.toml` as the client does (`tools/check_theme.py`).
+- `make shot` draws the interface in this theme without the game, into `build/shots/`.
 
-## Not done, and not seen
+## What changed from the Flat Skin mod
 
-- Not seen in a running client as its own mod. As part of the Mobile Skin this look ran on the phone on 2026-12-08.
-- Icons (jobs, status effects, menu icons) and the typefaces are the client's own.
+Until 2026-12-15 this was a Lua mod (Flat Skin) setting the look through `ui.skin`. The client's themes now carry a
+look, so it is a theme. Its Plate Opacity setting is gone: Settings' Panel Opacity does it for every theme. A
+tooltip's slightly darker fill is gone too: a theme colours the windows' fill, not one frame's.
+
+## Not seen
+
+Not seen in a running client as a theme.
 
 ## Licence
 

@@ -1,27 +1,18 @@
 # Working in this repo
 
-- The repo root is the mod folder (`mod.toml`, `init.lua`, `lib/`, `art/`). `make install` links it into the client's
-  mods folder as `skin-flat` (`~/Library/Application Support/vana-client/mods/skin-flat` on macOS,
-  `~/.local/share/vana-client/mods/skin-flat` on Linux), so an edit is live after `/lua reload skin-flat` in
-  game; tell the user when one is needed.
-- `make check` before handing over: Lua syntax and stray globals on every Lua file, `tools/check.py` on `mod.toml`,
-  then the tests. The host's Lua may be 5.5; the client runs 5.4: avoid 5.5-only syntax.
-- The look is data in `lib/look.lua` (Lua's own names only; check-globals enforces it), tested in
-  `test/test_lib.lua`; `init.lua` is the glue to the client's API, and `test/test_init.lua` runs it against
-  stand-ins.
+- The repo root is a vana-client theme folder (`theme.toml` and `art/`). `make install` links it into the
+  client's themes folder as `Flat`, so an edit is live in game within a second (the client reads a theme's files
+  again when they change).
+- `make check` before handing over: `tools/check_theme.py` reads `theme.toml` as the client's `ThemeFile::checked`
+  does (colours, style values, ranges) and checks every sprite's PNG is there at the pack's shape.
 - `art/` is generated: change `tools/make_art.py` and run `make art`, never edit a PNG by hand. A sprite added there
-  must be added to `look.sprites` (a test fails otherwise), with its nine-slice insets in the sprite's logical
-  pixels. Sprites are drawn at twice their logical size (`ui.skin.list().sprites` in the client gives the sizes).
-- The API is vana-client's: `../vana-client/docs/modding/reference/ui.skin.md` and `ui.native.md`. The calls this
-  mod needs are not upstream yet (README, "What it needs"); the workspace handoff
-  `../vana-client-workspace/handoffs/2026-11-27-modern-ui-skin.md` tracks the branches.
+  must be named in `theme.toml`'s `[sprites]`. Sprites are drawn at twice their logical size and keep the pack's
+  nine-slice insets (a theme cannot give its own).
+- The format is vana-client's `docs/modern-ui-themes.md`; the workspace handoff
+  `../vana-client-workspace/handoffs/2026-12-15-upstream-themes.md` tracks what is upstream.
+- This is a look only (colours, styles, art). Sizes of text and rows, touch spacing and where panels stand belong
+  to `../vana-client-skin-mobile` (a layout mod over any theme); do not add them here (the user, 2026-12-10).
 - The look's source is the design board (the workspace's `handoffs/2026-12-07-phone-ui.md` has its link). When the
-  board and this mod differ, the user decides which is right.
-- `make shot` is how a change is looked at without the game. It needs a vana-client with `modern-shot --skin`; the
-  workspace's handoff says which worktree has one built.
-- This mod is a look only (borders, fills, colours, art). Sizes of text and rows, touch spacing and where panels
-  stand belong to `../vana-client-skin-mobile`; do not add them here (the user, 2026-12-10).
-- Not seen in a running client as its own mod. Say so until the user has.
-- The sibling skins (`../vana-client-skin-mobile`, `../vana-client-skin-compact`, `../vana-client-skin-vanadiel`) share this layout: keep the
-  Makefile, `tools/check.py`, `tools/check-globals.sh` and `test/run.lua` in step.
-- The client logs to `vana-client.log` in its data folder (Lua errors included).
+  board and this theme differ, the user decides which is right.
+- Not seen in a running client as a theme. Say so until the user has.
+- The client logs to `vana-client.log` in its data folder; a theme's problems are also said in the chat log.

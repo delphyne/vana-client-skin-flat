@@ -1,0 +1,58 @@
+# Flat: the design board's flat look for vana-client's modern interface ("vana-client phone UI (iPhone Duo)"):
+# flat navy plates with a thin bronze line and corners of 6, parchment text, underlined tabs, pill bars and plain
+# buttons. A look only: sizes and layout are a layout mod's (Mobile Skin, Compact Skin).
+base = "Bronze"
+
+[palette]
+text = "#ece7da"
+muted = "#aebac4"
+gold = "#e4c077"
+bronze = "#b88b49"
+focus = "#79b8ec"
+surface = "#14212c"
+charcoal = "#0a1118"
+# A window's fill, flat (Settings' Panel Opacity makes it see-through).
+panel_top = "#14212c"
+panel_bottom = "#14212c"
+# The bars' labels and figures: lighter than the bars themselves (art/gauges), to read over the world.
+hp = "#ff8d98"
+mp = "#7fc0f2"
+tp = "#e9b860"
+
+[style]
+frame = "hairline"
+rows = "hairline"
+tabs = "underline"
+controls = "pack"
+gauges = "pack"
+radius = 6.0
+border = 1.0
+glow = 0.0
+anim = 0.0
+
+# The pack sprites this theme draws (art/, made by tools/make_art.py at twice the pack's logical size).
+[sprites]
+"gauges/hp_empty" = "art/gauges/hp_empty.png"
+"gauges/hp_full" = "art/gauges/hp_full.png"
+"gauges/mp_empty" = "art/gauges/mp_empty.png"
+"gauges/mp_full" = "art/gauges/mp_full.png"
+"gauges/tp_empty" = "art/gauges/tp_empty.png"
+"gauges/tp_full" = "art/gauges/tp_full.png"
+"gauges/cast_empty" = "art/gauges/cast_empty.png"
+"gauges/cast_full" = "art/gauges/cast_full.png"
+"gauges/experience_empty" = "art/gauges/experience_empty.png"
+"gauges/experience_full" = "art/gauges/experience_full.png"
+"gauges/recast_empty" = "art/gauges/recast_empty.png"
+"gauges/recast_full" = "art/gauges/recast_full.png"
+"controls/button_normal" = "art/controls/button_normal.png"
+"controls/button_hover" = "art/controls/button_hover.png"
+"controls/button_pressed" = "art/controls/button_pressed.png"
+"controls/button_selected" = "art/controls/button_selected.png"
+"controls/button_disabled" = "art/controls/button_disabled.png"
+"controls/button_danger" = "art/controls/button_danger.png"
+"controls/button_confirm" = "art/controls/button_confirm.png"
+"controls/input_normal" = "art/controls/input_normal.png"
+"controls/input_focused" = "art/controls/input_focused.png"
+"controls/input_invalid" = "art/controls/input_invalid.png"
+"controls/checkbox_off" = "art/controls/checkbox_off.png"
+"controls/checkbox_on" = "art/controls/checkbox_on.png"
